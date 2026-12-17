@@ -5,71 +5,180 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Meshant — the Data Interoperability Hub</title>
 <meta name="description" content="Meshant — the open-source core of a data interoperability platform: data contracts, data quality, compliance, and access governance.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root { color-scheme: light dark; }
-body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; line-height: 1.6; margin: 0; }
-main { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
-h1 { font-size: 2.2rem; margin: 0 0 .25rem; }
-.tagline { font-size: 1.15rem; color: #555; margin: 0 0 2rem; }
-h2 { font-size: 1.15rem; margin: 2rem 0 .5rem; }
-ul, ol { padding-left: 1.2rem; }
-li { margin: .3rem 0; }
-a { color: #1a5fb4; }
-footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid #ccc; color: #666; font-size: .9rem; }
-@media (prefers-color-scheme: dark) { .tagline, footer { color: #aaa; } a { color: #78aeff; } footer { border-color: #444; } }
+:root{
+  --navy:#0A1F44; --navy-deep:#061530; --blue:#2F6BFF; --cyan:#17C6E6;
+  --ink:#0E1B33; --muted:#54658A; --line:#DCE3F0; --paper:#F7F9FC; --white:#fff;
+  --grad:linear-gradient(100deg,var(--cyan),var(--blue));
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--paper);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+
+/* nav */
+.nav{display:flex;align-items:center;justify-content:space-between;padding:22px 0}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:-.01em;font-size:1.05rem;color:var(--navy)}
+.brand svg{width:30px;height:30px}
+.links{display:flex;gap:26px;font-size:.92rem;color:var(--muted);font-weight:500}
+.links a:hover{color:var(--blue)}
+
+/* hero */
+.hero{background:radial-gradient(1100px 520px at 78% -10%,rgba(23,198,230,.28),transparent 60%),radial-gradient(900px 520px at 10% 120%,rgba(47,107,255,.30),transparent 60%),linear-gradient(160deg,var(--navy) 0%,var(--navy-deep) 100%);color:#EAF0FF;border-radius:24px;margin:6px 0 0;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:center;padding:64px 24px 72px}
+.eyebrow{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;margin:0 0 14px}
+.hero h1{font-size:clamp(2.1rem,5vw,3.6rem);line-height:1.08;letter-spacing:-.03em;font-weight:800;margin:0 0 18px}
+.hero p{font-size:1.08rem;color:#B9C7E8;max-width:34rem;margin:0 0 28px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:12px;font-weight:600;font-size:.95rem;transition:transform .15s ease,box-shadow .15s ease}
+.btn:hover{transform:translateY(-1px)}
+.btn.primary{background:var(--grad);color:#04122B;box-shadow:0 10px 30px -10px rgba(47,107,255,.7)}
+.btn.ghost{border:1px solid rgba(234,240,255,.28);color:#EAF0FF}
+.btn.ghost:hover{border-color:rgba(234,240,255,.55)}
+.hero-art svg{width:100%;height:auto;display:block}
+
+/* sections */
+section{padding:74px 0}
+.kicker{font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);margin:0 0 10px}
+h2{font-size:clamp(1.6rem,3vw,2.2rem);letter-spacing:-.02em;line-height:1.15;margin:0 0 12px;color:var(--navy)}
+.lede{color:var(--muted);max-width:46rem;margin:0 0 34px}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.card{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:22px 22px 20px;box-shadow:0 1px 2px rgba(10,31,68,.04)}
+.card h3{margin:0 0 6px;font-size:1.02rem;color:var(--navy)}
+.card p{margin:0;color:var(--muted);font-size:.93rem}
+.dot{width:34px;height:34px;border-radius:10px;background:var(--grad);margin-bottom:14px;display:flex;align-items:center;justify-content:center;color:#04122B;font-weight:800;font-size:.8rem}
+
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:18px}
+.step{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:20px}
+.step .n{width:30px;height:30px;border-radius:50%;background:var(--navy);color:#fff;font-weight:700;font-size:.85rem;display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+.step h3{font-size:.98rem;margin:0 0 4px;color:var(--navy)}
+.step p{margin:0;font-size:.9rem;color:var(--muted)}
+
+.band{background:linear-gradient(160deg,var(--navy),var(--navy-deep));border-radius:24px;color:#EAF0FF;padding:46px 24px}
+.band .outer{display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
+.band h2{color:#fff;margin:0}
+.band p{color:#B9C7E8;margin:6px 0 0}
+
+footer{padding:34px 0 46px;color:var(--muted);font-size:.86rem;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer a{color:var(--navy);font-weight:600}
+footer a:hover{color:var(--blue)}
+
+@media (max-width:820px){
+  .hero .wrap{grid-template-columns:1fr;padding:48px 24px 54px}
+  .hero-art{max-width:420px}
+  .links{display:none}
+  .band .outer{flex-direction:column;align-items:flex-start}
+}
 </style>
 </head>
 <body>
-<main>
-<header>
-  <h1>Meshant</h1>
-  <p class="tagline">The Data Interoperability Hub.</p>
-</header>
+<div class="wrap">
+  <header class="nav">
+    <a class="brand" href="/">
+      <svg viewBox="0 0 40 40" aria-hidden="true">
+        <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#17C6E6"/><stop offset="1" stop-color="#2F6BFF"/></linearGradient></defs>
+        <g stroke="url(#g)" stroke-width="2.2" fill="none"><path d="M11 9L29 9M11 9L20 17M29 9L20 17M20 17L14 23M20 17L26 23M14 23L20 31M26 23L20 31M8 33L14 23M32 33L26 23M8 33L11 9M32 33L29 9"/></g>
+        <g fill="url(#g)"><circle cx="11" cy="9" r="3.2"/><circle cx="29" cy="9" r="3.2"/><circle cx="20" cy="17" r="2.8"/><circle cx="14" cy="23" r="2.6"/><circle cx="26" cy="23" r="2.6"/><circle cx="20" cy="31" r="2.8"/><circle cx="8" cy="33" r="3.2"/><circle cx="32" cy="33" r="3.2"/></g>
+      </svg>
+      Meshant
+    </a>
+    <nav class="links">
+      <a href="#does">What it does</a>
+      <a href="#how">How it does it</a>
+      <a href="#docs">Documentation</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+</div>
 
-<section>
-  <h2>What it is</h2>
-  <p>Meshant is the open-source core of a multi-tenant data platform for governed
-  asset catalogs, data contracts, data quality, compliance, and cross-tenant data
-  sharing.</p>
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">The Data Interoperability Hub</p>
+      <h1>Governed data products,<br>end to end.</h1>
+      <p>Meshant is the open-source core of a multi-tenant data platform for governed asset catalogs, data contracts, data quality, compliance, and cross-tenant data sharing.</p>
+      <div class="cta">
+        <a class="btn primary" href="#does">What it does →</a>
+        <a class="btn ghost" href="https://github.com/dev-urgent">Documentation</a>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 520 380">
+        <defs>
+          <linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#17C6E6"/><stop offset="1" stop-color="#2F6BFF"/></linearGradient>
+          <linearGradient id="hl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#17C6E6" stop-opacity=".85"/><stop offset="1" stop-color="#2F6BFF" stop-opacity=".35"/></linearGradient>
+        </defs>
+        <g stroke="url(#hl)" stroke-width="3" fill="none">
+          <path d="M120 60L400 60M120 60L260 150M400 60L260 150M260 150L190 210M260 150L330 210M190 210L260 310M330 210L260 310M70 330L190 210M450 330L330 210M70 330L120 60M450 330L400 60"/>
+        </g>
+        <g fill="url(#hg)">
+          <circle cx="120" cy="60" r="16"/><circle cx="400" cy="60" r="16"/>
+          <circle cx="260" cy="150" r="12"/><circle cx="190" cy="210" r="11"/><circle cx="330" cy="210" r="11"/>
+          <circle cx="260" cy="310" r="12"/><circle cx="70" cy="330" r="16"/><circle cx="450" cy="330" r="16"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section id="does">
+  <div class="wrap">
+    <p class="kicker">What it does</p>
+    <h2>Everything a governed data estate needs</h2>
+    <p class="lede">Assets, contracts, quality, privacy and access — governed by the same rules the data itself is measured against.</p>
+    <div class="grid">
+      <div class="card"><div class="dot">01</div><h3>Data contracts</h3><p>Machine-readable contracts (ODCS) and data products (ODPS): schema, ownership, quality assertions.</p></div>
+      <div class="card"><div class="dot">02</div><h3>Data quality</h3><p>Rule libraries, scorecards, and a fail-closed intake gate.</p></div>
+      <div class="card"><div class="dot">03</div><h3>Privacy and compliance</h3><p>PII classification; GDPR operations — RoPA, DSAR, DPIA, breach, consent, processor agreements.</p></div>
+      <div class="card"><div class="dot">04</div><h3>Access governance</h3><p>Attribute-based policy evaluation, multi-step approval chains, time-boxed delegation, tamper-evident audit.</p></div>
+      <div class="card"><div class="dot">05</div><h3>Tenant isolation</h3><p>Row-level security enforced in the database — not a filter an endpoint might forget.</p></div>
+      <div class="card"><div class="dot">06</div><h3>Federated data</h3><p>Virtual datasets across warehouses, lineage, per-query cost metering and budgets.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <p class="kicker">How it does it</p>
+    <h2>Five methods, one platform</h2>
+    <p class="lede">Each method turns a governance principle into a gate something executes.</p>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><h3>Contract-gated onboarding</h3><p>Define → validate → gate → publish.</p></div>
+      <div class="step"><div class="n">2</div><h3>Policy-attested access</h3><p>Request → policy evaluation → approval chain → entitlement → audit.</p></div>
+      <div class="step"><div class="n">3</div><h3>Register-driven privacy ops</h3><p>Discover → register → operate → evidence.</p></div>
+      <div class="step"><div class="n">4</div><h3>Federated control plane</h3><p>Inventory → connect → virtualize → transform → move only when needed → meter and budget.</p></div>
+      <div class="step"><div class="n">5</div><h3>Self-hostable architecture</h3><p>Reference topology → local demo → typed interfaces → isolation at the data layer → observability.</p></div>
+    </div>
+  </div>
 </section>
 
 <section>
-  <h2>What it does</h2>
-  <ul>
-    <li><strong>Data contracts</strong> — machine-readable contracts (ODCS) and data products (ODPS): schema, ownership, quality assertions.</li>
-    <li><strong>Data quality</strong> — rule libraries, scorecards, and a fail-closed intake gate.</li>
-    <li><strong>Privacy and compliance</strong> — PII classification; GDPR operations (RoPA, DSAR, DPIA, breach, consent, processor agreements).</li>
-    <li><strong>Access governance</strong> — attribute-based policy evaluation, multi-step approval chains, time-boxed delegation, a tamper-evident audit trail.</li>
-    <li><strong>Tenant isolation</strong> — row-level security enforced in the database.</li>
-    <li><strong>Federated data</strong> — virtual datasets across warehouses, lineage, per-query cost metering and budgets.</li>
-  </ul>
+  <div class="wrap">
+    <div class="band" id="docs">
+      <div class="outer">
+        <div>
+          <h2>Documentation &amp; source</h2>
+          <p>Everything lives in the DevUrgent organization on GitHub.</p>
+        </div>
+        <div class="cta">
+          <a class="btn primary" href="https://github.com/dev-urgent">github.com/dev-urgent</a>
+          <a class="btn ghost" href="#contact">Contact</a>
+        </div>
+      </div>
+    </div>
+  </div>
 </section>
 
-<section>
-  <h2>How it does it</h2>
-  <ol>
-    <li><strong>Contract-gated onboarding</strong> — define → validate → gate → publish.</li>
-    <li><strong>Policy-attested access</strong> — request → policy evaluation → approval chain → entitlement → audit.</li>
-    <li><strong>Register-driven privacy operations</strong> — discover → register → operate → evidence.</li>
-    <li><strong>Federated control plane</strong> — inventory → connect → virtualize → transform → move only when needed → meter and budget.</li>
-    <li><strong>Self-hostable architecture</strong> — reference topology → one-command local demo → typed interfaces → isolation at the data layer → observability.</li>
-  </ol>
-</section>
-
-<section>
-  <h2>Documentation</h2>
-  <p>Source and documentation live in the DevUrgent organization on GitHub:
-  <a href="https://github.com/dev-urgent">github.com/dev-urgent</a>.</p>
-</section>
-
-<section>
-  <h2>Contact</h2>
-  <p><a href="mailto:contact@devurgent.com">contact@devurgent.com</a></p>
-</section>
-
-<footer>
-  <p>Meshant is a product of <a href="https://devurgent.com">DevUrgent</a>.</p>
-</footer>
-</main>
+<div class="wrap">
+  <footer id="contact">
+    <span>Meshant is a product of <a href="https://devurgent.com">DevUrgent</a>.</span>
+    <span><a href="mailto:contact@devurgent.com">contact@devurgent.com</a> · © 2026 DevUrgent</span>
+  </footer>
+</div>
 </body>
 </html>
