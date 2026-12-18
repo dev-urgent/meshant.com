@@ -101,6 +101,12 @@ a.card:hover{border-color:rgba(47,107,255,.45)}
 .story p{margin:0 0 8px;color:var(--muted);font-size:.92rem}
 .story ol{margin:8px 0 0;padding-left:1.2rem;color:var(--muted);font-size:.9rem}
 .story ol li{margin:.3rem 0}
+details.more-stories{margin-top:18px}
+details.more-stories > summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:.95rem;color:var(--blue);padding:10px 18px;border:1px solid var(--line);border-radius:99px;background:var(--white)}
+details.more-stories > summary::-webkit-details-marker{display:none}
+details.more-stories > summary::after{content:"↓"}
+details.more-stories[open] > summary::after{content:"↑"}
+details.more-stories > .stories{margin-top:18px}
 .story.prop{border-style:dashed;background:#F3F5FA}
 .story.prop .chapter{color:var(--muted)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
@@ -419,7 +425,7 @@ curl -sf http://localhost:3000                <span class="c"># the UI</span></p
 <section id="usecases">
   <div class="wrap">
     <p class="kicker">Use cases</p>
-    <h2>Six stories from a governed estate</h2>
+    <h2>Stories from a governed estate</h2>
     <p class="lede">Blue stories ship in the open-source core; the grey ones are Enterprise (proprietary) capabilities.</p>
     <div class="stories">
       <div class="story">
@@ -489,6 +495,91 @@ curl -sf http://localhost:3000                <span class="c"># the UI</span></p
         </ol>
       </div>
     </div>
+    <details class="more-stories">
+      <summary>Show 8 more use cases</summary>
+      <div class="stories">
+        <div class="story">
+          <span class="chapter">Story 07 · the quality score</span>
+          <h3>"Every dataset has a score."</h3>
+          <ol>
+            <li>quality rules run on the dataset</li>
+            <li>the scorecards roll the results up</li>
+            <li>a threshold gates admission — a failing gate blocks the publish</li>
+            <li>the score stays as an evidence artifact</li>
+          </ol>
+        </div>
+
+        <div class="story">
+          <span class="chapter">Story 08 · follow the number back</span>
+          <h3>"Where did this number come from?"</h3>
+          <ol>
+            <li>lineage edges connect datasets, transformations and outputs</li>
+            <li>pick a table — walk back through the transformations to the source</li>
+            <li>the record travels with the contract</li>
+          </ol>
+        </div>
+
+        <div class="story">
+          <span class="chapter">Story 09 · bring it in, send it out</span>
+          <h3>"Move the data — and keep the record."</h3>
+          <ol>
+            <li>ingestion pipelines move data in with dlt</li>
+            <li>scheduled ingestion and export run on a clock you set</li>
+            <li>the lineage follows the data</li>
+          </ol>
+        </div>
+
+        <div class="story">
+          <span class="chapter">Story 10 · the catalogue that stays honest</span>
+          <h3>"Draft to retired — with a version at every step."</h3>
+          <ol>
+            <li>an asset moves draft → validated → active → retired</li>
+            <li>versions compare side by side</li>
+            <li>unified search finds assets and contracts</li>
+          </ol>
+        </div>
+
+        <div class="story">
+          <span class="chapter">Story 11 · isolation you can prove</span>
+          <h3>"No tenant, no rows."</h3>
+          <ol>
+            <li>every row belongs to a tenant</li>
+            <li>the database enforces it — row-level security, fail-closed</li>
+            <li>per-tenant flags and quotas</li>
+          </ol>
+        </div>
+
+        <div class="story">
+          <span class="chapter">Story 12 · everything leaves a record</span>
+          <h3>"The audit trail is the receipt."</h3>
+          <ol>
+            <li>every action writes an audit event</li>
+            <li>hash-chained, with Merkle snapshots — tamper-evident</li>
+            <li>metrics, logs and traces ship with the stack</li>
+          </ol>
+        </div>
+
+        <div class="story">
+          <span class="chapter">Story 13 · integrate in any language</span>
+          <h3>"REST, SDK, CLI, webhooks."</h3>
+          <ol>
+            <li>a versioned REST API with an OpenAPI spec</li>
+            <li>Python and JS SDKs, and a CLI</li>
+            <li>webhooks with retry and a dead-letter queue — and API keys</li>
+          </ol>
+        </div>
+
+        <div class="story">
+          <span class="chapter">Story 14 · run it yourself</span>
+          <h3>"One command, your own metal."</h3>
+          <ol>
+            <li><strong>make quickstart</strong> brings the core stack up in about ten minutes</li>
+            <li>a Helm chart for Kubernetes and a Terraform reference</li>
+            <li>the same build that runs in CI</li>
+          </ol>
+        </div>
+      </div>
+    </details>
   </div>
 </section>
 
