@@ -363,24 +363,27 @@ curl -sf http://localhost:3000                <span class="c"># the UI</span></p
       <div class="phase core">
         <span class="tag">Meshant Community · open source · Apache-2.0</span>
         <ul>
-          <li>data contracts (ODCS / ODPS) and data quality</li>
-          <li>privacy and compliance ops — DSAR, RoPA, DPIA, breach, consent, processor agreements</li>
-          <li>access governance — ABAC, approval chains, delegation, tamper-evident audit</li>
-          <li>datasets, files, versioning, workflows, lineage, search</li>
-          <li>warehouse connectors, virtualization, dbt transformation</li>
+          <li>data contracts (ODCS / ODPS — incl. DataContract.com normalization) and data quality</li>
+          <li>privacy and compliance ops — DSAR, RoPA, DPIA, breach, consent, processor agreements; GDPR plus HIPAA, SOX, LGPD and CCPA mapping</li>
+          <li>access governance — ABAC, approval chains, time-boxed delegation, tamper-evident audit</li>
+          <li>datasets, files, versioning, workflows, lineage, search, notifications</li>
+          <li>warehouse connectors, virtualization and mesh domains, dbt transformation, federated import (CKAN and beyond)</li>
+          <li>orchestration — RQ queue, workflow engine, Prefect integration</li>
+          <li>rate limiting — API-key quotas and per-surface throttles</li>
           <li>Databricks control plane — estate registration, UC sync, cost ledger, budget gate</li>
-          <li>REST/OpenAPI, Python + JS SDKs, CLI, webhooks</li>
+          <li>REST/OpenAPI, Python + JS SDKs, CLI, webhooks, WebSockets</li>
           <li>community Helm chart, Terraform, compose quickstart</li>
         </ul>
       </div>
       <div class="phase saas">
         <span class="tag">Meshant Enterprise · proprietary — enhancements on top</span>
         <ul>
-          <li><strong>Semantic layer</strong> — ontology, SPARQL, RDF ingestion, GraphQL-LD: adds reasoning and linked-data query across your catalogue.</li>
+          <li><strong>Semantic layer</strong> — ontology, SPARQL, RDF ingestion, GraphQL-LD — plus an <strong>ontology registry</strong> (discover, compare and mount external ontologies): adds reasoning and linked-data query across your catalogue.</li>
           <li><strong>Marketplace</strong> — listings, orders, entitlements: publish and share data products across teams and organisations.</li>
           <li><strong>Billing</strong> — plans, subscriptions, invoices: commercial packaging when you monetise data products.</li>
-          <li><strong>Assistant</strong> — an in-app assistant runtime.</li>
+          <li><strong>Assistant</strong> — an in-app assistant runtime with an <strong>agent registry</strong> (governance-triage, pipeline, grounded answers).</li>
           <li><strong>ML / AI and social</strong> — training, inference, ratings, reviews, communities: adds model and community features on top.</li>
+          <li><strong>BaaS</strong> — backend-as-a-service: API keys, usage and gateway features.</li>
         </ul>
       </div>
     </div>
@@ -418,7 +421,7 @@ curl -sf http://localhost:3000                <span class="c"># the UI</span></p
         </ul>
       </div>
     </div>
-    <p class="flow-note">Later, when the evidence supports it: a sandbox for third-party plugins, and more infrastructure choices for scale.</p>
+    <p class="flow-note">Later, when the evidence supports it: a skills registry for agent capabilities, a sandbox for third-party plugins, and more infrastructure choices for scale.</p>
   </div>
 </section>
 
