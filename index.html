@@ -24,13 +24,13 @@ a{color:inherit;text-decoration:none}
 .nav{display:flex;align-items:center;justify-content:space-between;padding:22px 0}
 .brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:-.01em;font-size:1.05rem;color:var(--navy)}
 .brand svg{width:30px;height:30px}
-.links{display:flex;gap:26px;font-size:.92rem;color:var(--muted);font-weight:500}
+.links{display:flex;gap:24px;font-size:.9rem;color:var(--muted);font-weight:500}
 .links a:hover{color:var(--blue);text-decoration:underline wavy #A78BFA 1.5px;text-underline-offset:4px}
 
 /* hero */
 .hero{position:relative;background:radial-gradient(1100px 520px at 78% -10%,rgba(23,198,230,.28),transparent 60%),radial-gradient(900px 520px at 10% 120%,rgba(47,107,255,.30),transparent 60%),linear-gradient(160deg,var(--navy) 0%,var(--navy-deep) 100%);color:#EAF0FF;border-radius:24px;margin:6px 0 0;overflow:hidden}
-.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:center;padding:64px 24px 72px}
-.eyebrow{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;margin:0 0 14px}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:center;padding:64px 24px 56px}
+.eyebrow{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.1em;margin:0 0 14px}
 .hero h1{font-size:clamp(2.1rem,5vw,3.6rem);line-height:1.08;letter-spacing:-.03em;font-weight:800;margin:0 0 18px}
 .hero p{font-size:1.08rem;color:#B9C7E8;max-width:34rem;margin:0 0 28px}
 .cta{display:flex;gap:12px;flex-wrap:wrap}
@@ -40,9 +40,13 @@ a{color:inherit;text-decoration:none}
 .btn.ghost{border:1px solid rgba(234,240,255,.28);color:#EAF0FF}
 .btn.ghost:hover{border-color:rgba(234,240,255,.55)}
 .hero-art svg{width:100%;height:auto;display:block}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;grid-column:1/-1;margin-top:10px}
+.stats div{background:rgba(255,255,255,.06);border:1px solid rgba(234,240,255,.16);border-radius:14px;padding:14px 16px}
+.stats b{display:block;font-size:1.4rem;font-weight:800;letter-spacing:-.02em}
+.stats span{font-size:.78rem;color:#B9C7E8}
 
 /* sections */
-section{padding:74px 0}
+section{padding:70px 0}
 .kicker{font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);margin:0 0 10px}
 h2{font-size:clamp(1.6rem,3vw,2.2rem);letter-spacing:-.02em;line-height:1.15;margin:0 0 12px;color:var(--navy)}
 .lede{color:var(--muted);max-width:46rem;margin:0 0 34px}
@@ -51,6 +55,8 @@ h2{font-size:clamp(1.6rem,3vw,2.2rem);letter-spacing:-.02em;line-height:1.15;mar
 .card{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:22px 22px 20px;box-shadow:0 1px 2px rgba(10,31,68,.04)}
 .card h3{margin:0 0 6px;font-size:1.02rem;color:var(--navy)}
 .card p{margin:0;color:var(--muted);font-size:.93rem}
+a.card{display:block;transition:border-color .15s ease}
+a.card:hover{border-color:rgba(47,107,255,.45)}
 .dot{width:34px;height:34px;border-radius:10px;background:var(--grad);margin-bottom:14px;display:flex;align-items:center;justify-content:center;color:#04122B;font-weight:800;font-size:.8rem}
 
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:18px}
@@ -58,6 +64,44 @@ h2{font-size:clamp(1.6rem,3vw,2.2rem);letter-spacing:-.02em;line-height:1.15;mar
 .step .n{width:30px;height:30px;border-radius:50%;background:var(--navy);color:#fff;font-weight:700;font-size:.85rem;display:flex;align-items:center;justify-content:center;margin-bottom:12px}
 .step h3{font-size:.98rem;margin:0 0 4px;color:var(--navy)}
 .step p{margin:0;font-size:.9rem;color:var(--muted)}
+
+/* flow */
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-family:ui-monospace,'SFMono-Regular',Menlo,monospace;font-size:.82rem}
+.node{padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--white);color:var(--navy)}
+.gate{padding:8px 12px;border-radius:10px;border:1px dashed var(--blue);background:rgba(47,107,255,.08);color:var(--blue);font-weight:600}
+.arr{color:var(--muted)}
+.flow-note{margin-top:14px;color:var(--muted);font-size:.92rem;max-width:52rem}
+
+/* code */
+.code{background:var(--navy-deep);border:1px solid #12284F;border-radius:14px;padding:18px 20px;overflow:auto;font-family:ui-monospace,'SFMono-Regular',Menlo,monospace;font-size:.8rem;line-height:1.65;color:#DCE6FA;white-space:pre;margin:0}
+.code .c{color:#7C93C4}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
+.rules{margin:16px 0 0;padding-left:1.1rem;color:var(--muted);font-size:.93rem}
+.rules li{margin:.3rem 0}
+
+/* numbers */
+.bignums{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.bignum{border:1px solid var(--line);border-radius:16px;padding:18px;background:var(--white)}
+.bignum b{display:block;font-size:2rem;font-weight:800;letter-spacing:-.02em;color:var(--navy)}
+.bignum span{font-size:.85rem;color:var(--muted)}
+
+/* phases / stories / chips */
+.phases{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.phase{border:1px solid var(--line);border-radius:18px;padding:22px;background:var(--white)}
+.phase .tag{display:inline-block;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;margin-bottom:8px}
+.phase.core .tag{color:var(--blue)}
+.phase.saas .tag{color:var(--muted)}
+.phase ul{margin:10px 0 0;padding-left:1.1rem;color:var(--muted);font-size:.92rem}
+.phase li{margin:.25rem 0}
+.stories{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px}
+.story{border:1px solid var(--line);border-radius:18px;padding:22px;background:var(--white)}
+.story .chapter{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--blue)}
+.story h3{margin:6px 0 8px;font-size:1.08rem;line-height:1.3;color:var(--navy)}
+.story p{margin:0 0 8px;color:var(--muted);font-size:.92rem}
+.story ol{margin:8px 0 0;padding-left:1.2rem;color:var(--muted);font-size:.9rem}
+.story ol li{margin:.3rem 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{border:1px solid var(--line);border-radius:99px;padding:5px 12px;font-size:.78rem;font-family:ui-monospace,'SFMono-Regular',Menlo,monospace;color:var(--blue);background:var(--white)}
 
 .band{background:linear-gradient(160deg,var(--navy),var(--navy-deep));border-radius:24px;color:#EAF0FF;padding:46px 24px}
 .band .outer{display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
@@ -73,6 +117,8 @@ footer a:hover{color:var(--blue)}
   .hero-art{max-width:420px}
   .links{display:none}
   .band .outer{flex-direction:column;align-items:flex-start}
+  .two,.phases{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,1fr)}
 }
 .dotgrid{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(rgba(233,238,247,.10) 1px,transparent 1px);background-size:22px 22px;opacity:.55}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
@@ -92,9 +138,10 @@ footer a:hover{color:var(--blue)}
     </a>
     <nav class="links">
       <a href="#does">What it does</a>
+      <a href="#gate">The gate</a>
+      <a href="#examples">Examples</a>
       <a href="#how">How it does it</a>
       <a href="#docs">Documentation</a>
-      <a href="#contact">Contact</a>
     </nav>
   </header>
 </div>
@@ -107,7 +154,7 @@ footer a:hover{color:var(--blue)}
       <p>Meshant is the open-source core of a multi-tenant data platform for governed asset catalogs, data contracts, data quality, compliance, and cross-tenant data sharing.</p>
       <div class="cta">
         <a class="btn primary" href="#does">What it does →</a>
-        <a class="btn ghost" href="https://github.com/dev-urgent">Documentation</a>
+        <a class="btn ghost" href="#examples">Quickstart</a>
       </div>
     </div>
     <div class="hero-art" aria-hidden="true">
@@ -125,6 +172,12 @@ footer a:hover{color:var(--blue)}
           <circle cx="260" cy="310" r="12"/><circle cx="70" cy="330" r="16"/><circle cx="450" cy="330" r="16"/>
         </g>
       </svg>
+    </div>
+    <div class="stats">
+      <div><b>~10 min</b><span>docker-only quickstart</span></div>
+      <div><b>324,858</b><span>requests in the 72h soak — 0 × 5xx</span></div>
+      <div><b>8</b><span>required checks on the public mirror</span></div>
+      <div><b>Apache-2.0</b><span>the core, in the open</span></div>
     </div>
   </div>
 </section>
@@ -145,6 +198,76 @@ footer a:hover{color:var(--blue)}
   </div>
 </section>
 
+<section id="gate">
+  <div class="wrap">
+    <p class="kicker">The gate</p>
+    <h2>Admission is a gate — fail-closed</h2>
+    <p class="lede">A dataset offered to another team passes the same four steps every time.</p>
+    <div class="flow">
+      <span class="node">contract · ODCS / ODPS</span><span class="arr">→</span>
+      <span class="node">validate</span><span class="arr">→</span>
+      <span class="gate">gate · quality + PII — fail-closed</span><span class="arr">→</span>
+      <span class="node">publish · evidence report</span>
+    </div>
+    <p class="flow-note">A failing gate means no publish — not a warning in a log, a stopped door. Quality rules and a privacy/PII scan run against the data before it is admitted to the shared estate; the gate report is the publish record.</p>
+  </div>
+</section>
+
+<section id="contract">
+  <div class="wrap">
+    <p class="kicker">A contract</p>
+    <h2>The contract is structured, not prose</h2>
+    <div class="two">
+      <div>
+        <p class="lede" style="margin-bottom:16px">Describe the dataset in an open standard — ODCS for the data contract, ODPS for the data product: schema, ownership, quality assertions. A contract that does not parse is not a contract: validate the definition before trusting it.</p>
+        <p class="lede" style="margin-bottom:0">The example below ships in the repo as <code style="font-family:ui-monospace,Menlo,monospace">examples/sample_contract.odps.json</code> — paste it into <code style="font-family:ui-monospace,Menlo,monospace">/contracts/create</code> during the quickstart.</p>
+      </div>
+      <pre class="code">{
+  "odps_version": "1.0",
+  "product": {
+    "name": "Sample Orders Dataset",
+    "description": "Demo orders dataset for the quickstart walkthrough.",
+    "price": 0
+  },
+  "schema": {
+    "fields": [
+      {"name": "order_id", "type": "integer", "required": true},
+      {"name": "customer", "type": "string", "required": true},
+      {"name": "amount_brl", "type": "number", "required": true},
+      {"name": "region", "type": "string", "required": false},
+      {"name": "ordered_at", "type": "date", "required": false}
+    ]
+  }
+}</pre>
+    </div>
+  </div>
+</section>
+
+<section id="examples">
+  <div class="wrap">
+    <p class="kicker">Examples</p>
+    <h2>The quickstart</h2>
+    <p class="lede">Docker 24+ with the compose v2 plugin, <code style="font-family:ui-monospace,Menlo,monospace">make</code> and <code style="font-family:ui-monospace,Menlo,monospace">git</code> — no Python or Node on the host.</p>
+    <pre class="code">git clone https://github.com/dev-urgent/DataInteroperabilityHubCommunityPlatform.git
+cd DataInteroperabilityHubCommunityPlatform
+make quickstart        <span class="c"># postgres, redis, minio, api, worker, frontend — migrations + demo seed</span>
+curl -sf http://localhost:8000/health/live/   <span class="c"># API live probe</span>
+curl -sf http://localhost:3000                <span class="c"># the UI</span></pre>
+    <p class="lede" style="margin-top:26px">First walkthrough — the flagship loop in one sitting:</p>
+    <ul class="rules">
+      <li><strong>Ingest a sample CSV</strong> — <span style="font-family:ui-monospace,Menlo,monospace">/files</span> → upload <span style="font-family:ui-monospace,Menlo,monospace">examples/sample_orders.csv</span></li>
+      <li><strong>Create an asset</strong> — <span style="font-family:ui-monospace,Menlo,monospace">/assets/create</span> using the uploaded file</li>
+      <li><strong>Attach a data contract</strong> — <span style="font-family:ui-monospace,Menlo,monospace">/contracts/create</span> → select the asset → paste the ODPS JSON</li>
+      <li><strong>Preview the listing</strong> — the marketplace is a hosted feature; the core deployment shows the capability notice</li>
+    </ul>
+    <div class="chips">
+      <span class="chip">make test-core</span>
+      <span class="chip">make boundary-check</span>
+      <span class="chip">mkdocs serve</span>
+    </div>
+  </div>
+</section>
+
 <section id="how">
   <div class="wrap">
     <p class="kicker">How it does it</p>
@@ -160,16 +283,150 @@ footer a:hover{color:var(--blue)}
   </div>
 </section>
 
+<section id="trust">
+  <div class="wrap">
+    <p class="kicker">The boundaries that hold</p>
+    <h2>Enforced where it counts</h2>
+    <div class="grid">
+      <div class="card"><div class="dot">01</div><h3>Row-level security in the database</h3><p>Tenant isolation enforced by RLS policies, armed per request (transaction-local GUC) — no tenant, no rows: fail-closed.</p></div>
+      <div class="card"><div class="dot">02</div><h3>Tamper-evident audit</h3><p>An append-only audit trail with a hash chain and Merkle snapshots — the decision record, not the access log.</p></div>
+      <div class="card"><div class="dot">03</div><h3>Policy-attested access</h3><p>ABAC policy evaluation before a human sees the request; ordered approval chains; time-boxed delegation.</p></div>
+      <div class="card"><div class="dot">04</div><h3>Fail-closed intake</h3><p>Quality rules plus a PII scan gate admission — a failing gate is a stopped door.</p></div>
+      <div class="card"><div class="dot">05</div><h3>Secrets fail closed</h3><p>No committed dev-secret fallbacks: a process without its secrets refuses to boot.</p></div>
+      <div class="card"><div class="dot">06</div><h3>The boundary is a gate</h3><p>The open-core boundary is checked in CI — <span style="font-family:ui-monospace,Menlo,monospace">make boundary-check</span>.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="numbers">
+  <div class="wrap">
+    <p class="kicker">Proven numbers</p>
+    <h2>Measured on the real stack</h2>
+    <p class="lede">A 72-hour armed soak over the full stack — one continuous window (2026-11-27 → 2026-11-30, 259,200 s, single attempt).</p>
+    <div class="bignums">
+      <div class="bignum"><b>72h</b><span>soak window — single attempt</span></div>
+      <div class="bignum"><b>324,858</b><span>requests served during the soak</span></div>
+      <div class="bignum"><b>12,024</b><span>cycles completed</span></div>
+      <div class="bignum"><b>0</b><span>5xx responses across the soak</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="status">
+  <div class="wrap">
+    <p class="kicker">Status</p>
+    <h2>Open core — what ships</h2>
+    <div class="phases">
+      <div class="phase core">
+        <span class="tag">In the open core · Apache-2.0</span>
+        <ul>
+          <li>data contracts (ODCS / ODPS) and data quality</li>
+          <li>privacy and compliance ops — DSAR, RoPA, DPIA, breach, consent, processor agreements</li>
+          <li>access governance — ABAC, approval chains, delegation, tamper-evident audit</li>
+          <li>datasets, files, versioning, workflows, lineage, search</li>
+          <li>warehouse connectors, virtualization, dbt transformation</li>
+          <li>REST/OpenAPI, Python + JS SDKs, CLI, webhooks</li>
+          <li>community Helm chart, Terraform, compose quickstart</li>
+        </ul>
+      </div>
+      <div class="phase saas">
+        <span class="tag">Hosted — Meshant SaaS</span>
+        <ul>
+          <li>the semantic layer — ontology, SPARQL, RDF ingestion, GraphQL-LD</li>
+          <li>marketplace — listings, orders, entitlements</li>
+          <li>billing, BaaS, rate limiting</li>
+          <li>ML / AI and social features</li>
+        </ul>
+      </div>
+    </div>
+    <p class="flow-note">The public repository is sync-owned and downstream-only: open a PR against <span style="font-family:ui-monospace,Menlo,monospace">mirror/public-core</span>; maintainers land it in the private tree and the next sync returns your commit by sha.</p>
+  </div>
+</section>
+
+<section id="usecases">
+  <div class="wrap">
+    <p class="kicker">Use cases</p>
+    <h2>Four stories from a governed estate</h2>
+    <div class="stories">
+      <div class="story">
+        <span class="chapter">Story 01 · the contract gate</span>
+        <h3>"The contract is a gate, not a PDF."</h3>
+        <ol>
+          <li>define the dataset in ODCS / ODPS — schema, owner, quality assertions</li>
+          <li>validate the contract itself</li>
+          <li>run the quality rules and the PII scan — <strong>fail-closed</strong></li>
+          <li>publish with the gate report as the record</li>
+        </ol>
+        <p>A failing gate means no publish</p>
+      </div>
+
+      <div class="story">
+        <span class="chapter">Story 02 · who approved this access?</span>
+        <h3>"A recorded decision, not a Slack thread."</h3>
+        <ol>
+          <li>a request with a scope, a purpose, a duration</li>
+          <li>policy evaluation (ABAC) before a human sees it</li>
+          <li>a defined approval chain — separation of duties enforced</li>
+          <li>an entitlement with an expiry; every step in the audit trail</li>
+        </ol>
+      </div>
+
+      <div class="story">
+        <span class="chapter">Story 03 · GDPR is an operations queue</span>
+        <h3>"Not a folder."</h3>
+        <ol>
+          <li>a DSAR with its response clock</li>
+          <li>a breach with its 72-hour duty</li>
+          <li>a DPIA before a high-risk processing starts</li>
+          <li>the RoPA tied to the real datasets; consent that is provable</li>
+        </ol>
+      </div>
+
+      <div class="story">
+        <span class="chapter">Story 04 · bring the questions to the data</span>
+        <h3>"Stop moving data to ask it questions."</h3>
+        <ol>
+          <li>inventory → connect (isolated credentials)</li>
+          <li>virtualize — query in place across warehouses</li>
+          <li>transform where the data lives (dbt)</li>
+          <li>move only when needed → meter and budget</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="docs">
+  <div class="wrap">
+    <p class="kicker">Documentation</p>
+    <h2>Read the manual</h2>
+    <div class="grid">
+      <a class="card" href="https://github.com/dev-urgent/DataInteroperabilityHubCommunityPlatform/blob/main/README.md"><h3>Overview &amp; quickstart</h3><p>What this repository is, the quickstart, the open-core boundary.</p></a>
+      <a class="card" href="https://github.com/dev-urgent/DataInteroperabilityHubCommunityPlatform/blob/main/docs/README.md"><h3>Documentation index</h3><p>Every core document, by area.</p></a>
+      <a class="card" href="https://github.com/dev-urgent/DataInteroperabilityHubCommunityPlatform/blob/main/docs/ARCHITECTURE.md"><h3>Architecture</h3><p>System overview, service boundaries, event bus, orchestration.</p></a>
+      <a class="card" href="https://github.com/dev-urgent/DataInteroperabilityHubCommunityPlatform/blob/main/docs/DATA_CONTRACTS_AND_STANDARDS.md"><h3>Data contracts &amp; standards</h3><p>ODPS / ODCS integration, business rules, semantic ops.</p></a>
+      <a class="card" href="https://github.com/dev-urgent/DataInteroperabilityHubCommunityPlatform/blob/main/docs/API_REFERENCE.md"><h3>API reference</h3><p>REST endpoints, error codes, error handling.</p></a>
+      <a class="card" href="https://github.com/dev-urgent/DataInteroperabilityHubCommunityPlatform/blob/main/docs/api/openapi.yaml"><h3>OpenAPI spec</h3><p>The typed surface, machine-readable.</p></a>
+      <a class="card" href="https://github.com/dev-urgent/DataInteroperabilityHubCommunityPlatform/blob/main/docs/SECURITY_AND_COMPLIANCE.md"><h3>Security &amp; compliance</h3><p>Tenant isolation, GDPR, data residency, audit.</p></a>
+      <a class="card" href="https://github.com/dev-urgent/DataInteroperabilityHubCommunityPlatform/blob/main/docs/DEPLOYMENT_AND_OPERATIONS.md"><h3>Deployment &amp; operations</h3><p>Kubernetes, Compose, monitoring, release.</p></a>
+      <a class="card" href="https://github.com/dev-urgent/DataInteroperabilityHubCommunityPlatform/blob/main/helm/community/README.md"><h3>Community Helm chart</h3><p>Install, upgrade, rollback.</p></a>
+      <a class="card" href="https://github.com/dev-urgent/DataInteroperabilityHubCommunityPlatform/blob/main/docs/runbooks/RB-BOOTSTRAP-001-community-bootstrap.md"><h3>Bootstrap runbook</h3><p>Community bootstrap, step by step.</p></a>
+      <a class="card" href="https://github.com/dev-urgent/DataInteroperabilityHubCommunityPlatform/blob/main/docs/OSS_CONTRIBUTION.md"><h3>OSS contribution</h3><p>The downstream-only flow and the reviewer checklist.</p></a>
+      <a class="card" href="https://github.com/dev-urgent/DataInteroperabilityHubCommunityPlatform/blob/main/docs/mvpdocs/index.md"><h3>Documentation site</h3><p>The mkdocs manual: personas, use cases, API, operations.</p></a>
+    </div>
+  </div>
+</section>
+
 <section>
   <div class="wrap">
-    <div class="band" id="docs">
+    <div class="band" id="source">
       <div class="outer">
         <div>
-          <h2>Documentation &amp; source</h2>
-          <p>Everything lives in the DevUrgent organization on GitHub.</p>
+          <h2>Source &amp; license</h2>
+          <p>Apache-2.0 — the core; SDKs and CLI under MIT. Meshant is a product of DevUrgent.</p>
         </div>
         <div class="cta">
-          <a class="btn primary" href="https://github.com/dev-urgent">github.com/dev-urgent</a>
+          <a class="btn primary" href="https://github.com/dev-urgent/DataInteroperabilityHubCommunityPlatform">github.com/dev-urgent</a>
           <a class="btn ghost" href="#contact">Contact</a>
         </div>
       </div>
