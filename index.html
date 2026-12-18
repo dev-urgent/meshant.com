@@ -57,6 +57,7 @@ h2{font-size:clamp(1.6rem,3vw,2.2rem);letter-spacing:-.02em;line-height:1.15;mar
 .card p{margin:0;color:var(--muted);font-size:.93rem}
 a.card{display:block;transition:border-color .15s ease}
 a.card:hover{border-color:rgba(47,107,255,.45)}
+.ed{display:inline-block;margin-left:8px;font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:var(--blue);border:1px solid rgba(47,107,255,.35);border-radius:99px;padding:1px 8px;vertical-align:middle}
 .dot{width:34px;height:34px;border-radius:10px;background:var(--grad);margin-bottom:14px;display:flex;align-items:center;justify-content:center;color:#04122B;font-weight:800;font-size:.8rem}
 
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:18px}
@@ -186,14 +187,14 @@ footer a:hover{color:var(--blue)}
   <div class="wrap">
     <p class="kicker">What it does</p>
     <h2>Everything a governed data estate needs</h2>
-    <p class="lede">Assets, contracts, quality, privacy and access — governed by the same rules the data itself is measured against.</p>
+    <p class="lede">Assets, contracts, quality, privacy and access — governed by the same rules the data itself is measured against. All six ship in the open-source core; Enterprise adds the semantic layer, marketplace, billing and the assistant.</p>
     <div class="grid">
-      <div class="card"><div class="dot">01</div><h3>Data contracts</h3><p>Machine-readable contracts (ODCS) and data products (ODPS): schema, ownership, quality assertions.</p></div>
-      <div class="card"><div class="dot">02</div><h3>Data quality</h3><p>Rule libraries, scorecards, and a fail-closed intake gate.</p></div>
-      <div class="card"><div class="dot">03</div><h3>Privacy and compliance</h3><p>PII classification; GDPR operations — RoPA, DSAR, DPIA, breach, consent, processor agreements.</p></div>
-      <div class="card"><div class="dot">04</div><h3>Access governance</h3><p>Attribute-based policy evaluation, multi-step approval chains, time-boxed delegation, tamper-evident audit.</p></div>
-      <div class="card"><div class="dot">05</div><h3>Tenant isolation</h3><p>Row-level security enforced in the database — not a filter an endpoint might forget.</p></div>
-      <div class="card"><div class="dot">06</div><h3>Federated data</h3><p>Virtual datasets across warehouses, lineage, per-query cost metering and budgets.</p></div>
+      <div class="card"><div class="dot">01</div><h3>Data contracts <span class="ed">Community</span></h3><p>Machine-readable contracts (ODCS) and data products (ODPS): schema, ownership, quality assertions.</p></div>
+      <div class="card"><div class="dot">02</div><h3>Data quality <span class="ed">Community</span></h3><p>Rule libraries, scorecards, and a fail-closed intake gate.</p></div>
+      <div class="card"><div class="dot">03</div><h3>Privacy and compliance <span class="ed">Community</span></h3><p>PII classification; GDPR operations — RoPA, DSAR, DPIA, breach, consent, processor agreements.</p></div>
+      <div class="card"><div class="dot">04</div><h3>Access governance <span class="ed">Community</span></h3><p>Attribute-based policy evaluation, multi-step approval chains, time-boxed delegation, tamper-evident audit.</p></div>
+      <div class="card"><div class="dot">05</div><h3>Tenant isolation <span class="ed">Community</span></h3><p>Row-level security enforced in the database — not a filter an endpoint might forget.</p></div>
+      <div class="card"><div class="dot">06</div><h3>Federated data <span class="ed">Community</span></h3><p>Virtual datasets across warehouses, lineage, per-query cost metering and budgets.</p></div>
     </div>
   </div>
 </section>
@@ -312,33 +313,36 @@ curl -sf http://localhost:3000                <span class="c"># the UI</span></p
   </div>
 </section>
 
-<section id="status">
+<section id="editions">
   <div class="wrap">
-    <p class="kicker">Status</p>
-    <h2>Open core — what ships</h2>
+    <p class="kicker">Two editions</p>
+    <h2>Community and Enterprise — one platform, an explicit boundary</h2>
+    <p class="lede">Meshant ships an open-source core (Community) and a paid tier (Enterprise). Same fail-closed enforcement in both — the enterprise capabilities sit on top.</p>
     <div class="phases">
       <div class="phase core">
-        <span class="tag">In the open core · Apache-2.0</span>
+        <span class="tag">Meshant Community · open source · Apache-2.0</span>
         <ul>
           <li>data contracts (ODCS / ODPS) and data quality</li>
           <li>privacy and compliance ops — DSAR, RoPA, DPIA, breach, consent, processor agreements</li>
           <li>access governance — ABAC, approval chains, delegation, tamper-evident audit</li>
           <li>datasets, files, versioning, workflows, lineage, search</li>
           <li>warehouse connectors, virtualization, dbt transformation</li>
+          <li>Databricks control plane — estate registration, UC sync, cost ledger, budget gate</li>
           <li>REST/OpenAPI, Python + JS SDKs, CLI, webhooks</li>
           <li>community Helm chart, Terraform, compose quickstart</li>
         </ul>
       </div>
       <div class="phase saas">
-        <span class="tag">Hosted — Meshant SaaS</span>
+        <span class="tag">Meshant Enterprise · paid</span>
         <ul>
           <li>the semantic layer — ontology, SPARQL, RDF ingestion, GraphQL-LD</li>
           <li>marketplace — listings, orders, entitlements</li>
-          <li>billing, BaaS, rate limiting</li>
+          <li>billing, BaaS, assistant</li>
           <li>ML / AI and social features</li>
         </ul>
       </div>
     </div>
+    <p class="flow-note"><strong>Fail-closed in both editions:</strong> authentication, tenant isolation (PostgreSQL RLS), object-level authorization, approval chains and the mandatory intake gates hold in Community mode too — only the commercial seams fail open in core. Meshant Cloud &amp; Services — managed hosting, implementation, training — is separate from the code.</p>
     <p class="flow-note">The public repository is sync-owned and downstream-only: open a PR against <span style="font-family:ui-monospace,Menlo,monospace">mirror/public-core</span>; maintainers land it in the private tree and the next sync returns your commit by sha.</p>
   </div>
 </section>
