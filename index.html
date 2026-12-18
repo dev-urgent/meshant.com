@@ -305,17 +305,32 @@ curl -sf http://localhost:3000                <span class="c"># the UI</span></p
 
 <section id="databricks">
   <div class="wrap">
-    <p class="kicker">Databricks control plane</p>
+    <p class="kicker">Databricks — control and data plane</p>
     <h2>Your Databricks estate, governed from one place</h2>
-    <p class="lede">A first-class control plane over Unity Catalog — in the open core.</p>
-    <div class="grid">
-      <div class="card"><div class="dot">01</div><h3>Workspace registry</h3><p>Register a workspace, test the connection, rotate credentials.</p></div>
-      <div class="card"><div class="dot">02</div><h3>Unity Catalog</h3><p>Browse catalogs and tables, inspect permissions, request DDL changes through approvals, manage grants.</p></div>
-      <div class="card"><div class="dot">03</div><h3>SQL warehouses, jobs, DLT</h3><p>Manage SQL warehouses, run jobs, manage DLT pipelines — and dbt transformations on Databricks.</p></div>
-      <div class="card"><div class="dot">04</div><h3>Delta Sharing</h3><p>Consume and provide Delta shares with governed credentials.</p></div>
-      <div class="card"><div class="dot">05</div><h3>Cost ledger + budgets</h3><p>Per-query cost metering into the ledger; budgets that enforce — not alarms.</p></div>
-      <div class="card"><div class="dot">06</div><h3>Account plane + SSO</h3><p>Provision workspaces from the account, sign in with Databricks, register models in Unity Catalog.</p></div>
+    <p class="lede">Meshant manages the estate (the control plane) and moves and shares the data (the data plane) — in the open core.</p>
+    <div class="phases">
+      <div class="phase">
+        <span class="tag">Control plane — manage the estate</span>
+        <ul>
+          <li><strong>Workspace registry</strong> — register a workspace, test the connection, rotate credentials</li>
+          <li><strong>Unity Catalog</strong> — browse catalogs and tables, inspect permissions, request DDL changes through approvals, manage grants</li>
+          <li><strong>Compute</strong> — SQL warehouses, jobs, DLT pipelines</li>
+          <li><strong>Account plane + SSO</strong> — provision workspaces from the account; sign in with Databricks</li>
+          <li><strong>Cost ledger + budgets</strong> — per-query cost metering into the ledger; budgets that enforce</li>
+          <li><strong>Models</strong> — register models in Unity Catalog</li>
+        </ul>
+      </div>
+      <div class="phase">
+        <span class="tag">Data plane — move and share the data</span>
+        <ul>
+          <li><strong>Ingest</strong> — bring data from a Databricks source through dlt</li>
+          <li><strong>Export</strong> — move datasets to Databricks with managed staging volumes</li>
+          <li><strong>Delta Sharing</strong> — consume and provide Delta shares with governed credentials</li>
+          <li><strong>Transform</strong> — dbt transformations on Databricks; run Databricks jobs</li>
+        </ul>
+      </div>
     </div>
+    <p class="flow-note">Every action is governed: approvals on DDL changes, budgets that enforce, and the audit trail behind it.</p>
   </div>
 </section>
 
