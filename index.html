@@ -101,6 +101,8 @@ a.card:hover{border-color:rgba(47,107,255,.45)}
 .story p{margin:0 0 8px;color:var(--muted);font-size:.92rem}
 .story ol{margin:8px 0 0;padding-left:1.2rem;color:var(--muted);font-size:.9rem}
 .story ol li{margin:.3rem 0}
+.story.prop{border-style:dashed;background:#F3F5FA}
+.story.prop .chapter{color:var(--muted)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .chip{border:1px solid var(--line);border-radius:99px;padding:5px 12px;font-size:.78rem;font-family:ui-monospace,'SFMono-Regular',Menlo,monospace;color:var(--blue);background:var(--white)}
 
@@ -351,7 +353,8 @@ curl -sf http://localhost:3000                <span class="c"># the UI</span></p
 <section id="usecases">
   <div class="wrap">
     <p class="kicker">Use cases</p>
-    <h2>Four stories from a governed estate</h2>
+    <h2>Six stories from a governed estate</h2>
+    <p class="lede">Blue stories ship in the open-source core; the grey ones are Enterprise (proprietary) capabilities.</p>
     <div class="stories">
       <div class="story">
         <span class="chapter">Story 01 · the contract gate</span>
@@ -395,6 +398,28 @@ curl -sf http://localhost:3000                <span class="c"># the UI</span></p
           <li>virtualize — query in place across warehouses</li>
           <li>transform where the data lives (dbt)</li>
           <li>move only when needed → meter and budget</li>
+        </ol>
+      </div>
+
+      <div class="story prop">
+        <span class="chapter">Story 05 · the semantic layer · proprietary</span>
+        <h3>"Ask for the meaning, not the keyword."</h3>
+        <ol>
+          <li>the catalogue's ontology gives the terms and their relations</li>
+          <li>RDF is ingested and the reasoner infers the implied links</li>
+          <li>a question becomes a SPARQL query — and GraphQL-LD answers over linked data</li>
+          <li>semantic search expands the query along the ontology's relations</li>
+        </ol>
+      </div>
+
+      <div class="story prop">
+        <span class="chapter">Story 06 · the marketplace · proprietary</span>
+        <h3>"Publish the product — not just the table."</h3>
+        <ol>
+          <li>a data product gets a listing with an owner and terms</li>
+          <li>a consumer orders it — an entitlement is issued</li>
+          <li>trust signals record the product's history</li>
+          <li>billing packages it — plans, subscriptions, invoices</li>
         </ol>
       </div>
     </div>
