@@ -372,32 +372,32 @@ curl -sf http://localhost:3000                <span class="c"># the UI</span></p
 <section id="roadmap">
   <div class="wrap">
     <p class="kicker">Roadmap</p>
-    <h2>The next iteration — closing now</h2>
-    <p class="lede">A development iteration is almost closed: the R&D pack (the first vertical) and the user-facing agents — governance and usage.</p>
+    <h2>What's coming next</h2>
+    <p class="lede">An upcoming release adds two things: a pack that brings research and laboratory data under the same governance, and built-in AI assistants that help you govern and use your data.</p>
     <div class="phases">
       <div class="phase">
-        <span class="tag">R&amp;D pack — the first vertical</span>
+        <span class="tag">Research &amp; laboratory data</span>
         <ul>
-          <li><strong>rnd_intake</strong> — instrument-file policies: size-tier channels, landing zones, ClamAV-scanned raw files</li>
-          <li><strong>rnd_clearance</strong> — IP clearance grades: grade-gated sharing, re-evaluation sweeps</li>
-          <li><strong>rnd_export_control</strong> — ECCN / ITAR policy templates; an absent attribute is blocked, with an explanation</li>
-          <li><strong>rnd_chemistry</strong> — substructure and range queries, scientific result cards, charting (RDKit)</li>
-          <li><strong>rnd_ontology</strong> — EMMO / Allotrope ontologies on the semantic layer</li>
-          <li>gated next: <strong>rnd_eln</strong> · <strong>rnd_compliance</strong> (GxP / ALCOA+) · <strong>rnd_b2g</strong></li>
+          <li><strong>Instrument file intake</strong> — bring files from lab instruments through the browser, SDK or bulk transfer; formats follow a profile; every file is scanned on arrival.</li>
+          <li><strong>Clearance grades</strong> — classify data by its IP clearance grade; sharing is gated by the grade.</li>
+          <li><strong>Export control</strong> — ECCN / ITAR rules are built-in: a missing attribute blocks the share, and tells you why.</li>
+          <li><strong>Chemistry search</strong> — substructure and range queries with scientific result cards and charts.</li>
+          <li><strong>Domain ontologies</strong> — EMMO and Allotrope ontologies on the semantic layer.</li>
+          <li>Coming after: ELN/LIMS connectors, GxP / ALCOA+ compliance, and a public-sector channel.</li>
         </ul>
       </div>
       <div class="phase">
-        <span class="tag">User-facing agents — governance and usage</span>
+        <span class="tag">AI assistants inside Meshant</span>
         <ul>
-          <li><strong>assistant runtime</strong> — sessions, one worker per ticket, an in-process tool layer, SSE streaming</li>
-          <li><strong>governance-triage agent</strong> — review drafting over access requests and compliance runs</li>
-          <li><strong>discovery agent</strong> — semantic search and SPARQL tools, access-request pre-fill</li>
-          <li><strong>pipeline agent</strong> — contract / dlt / dbt / DQ config drafting and dry runs; mutations through registered chains</li>
-          <li><strong>usage</strong> — a per-tenant agent usage ledger, token metering tied to plan limits, tenant-keyed throttles, audit markers on every agent event</li>
+          <li><strong>An assistant</strong> — ask in the app; agents draft the work for you, and every step is on the record.</li>
+          <li><strong>Governance triage</strong> — drafts the review of an access request or a compliance run; you decide.</li>
+          <li><strong>Discovery</strong> — finds the right dataset and pre-fills your access request.</li>
+          <li><strong>Pipeline drafting</strong> — drafts contracts, ingestion, dbt and quality configs and dry-runs them; any change still passes the same approval chains.</li>
+          <li><strong>Usage you can see and cap</strong> — tokens are metered per tenant against your plan, rate limits are per tenant, and every agent action is stamped in the audit trail.</li>
         </ul>
       </div>
     </div>
-    <p class="flow-note">Deferred, kill-criteria-gated: the plugin execution model (a sandbox / DSL for third-party plugin code), the agent-asset-governance wedge companion, and the Temporal / Fuseki-HA / metastore-topology infrastructure decisions.</p>
+    <p class="flow-note">Later, when the evidence supports it: a sandbox for third-party plugins, and more infrastructure choices for scale.</p>
   </div>
 </section>
 
