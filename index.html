@@ -144,6 +144,7 @@ footer a:hover{color:var(--blue)}
       <a href="#gate">The gate</a>
       <a href="#examples">Examples</a>
       <a href="#how">How it does it</a>
+      <a href="#roadmap">Roadmap</a>
       <a href="#docs">Documentation</a>
     </nav>
   </header>
@@ -301,6 +302,23 @@ curl -sf http://localhost:3000                <span class="c"># the UI</span></p
   </div>
 </section>
 
+
+<section id="databricks">
+  <div class="wrap">
+    <p class="kicker">Databricks control plane</p>
+    <h2>Your Databricks estate, governed from one place</h2>
+    <p class="lede">A first-class control plane over Unity Catalog — in the open core.</p>
+    <div class="grid">
+      <div class="card"><div class="dot">01</div><h3>Workspace registry</h3><p>Register a workspace, test the connection, rotate credentials.</p></div>
+      <div class="card"><div class="dot">02</div><h3>Unity Catalog</h3><p>Browse catalogs and tables, inspect permissions, request DDL changes through approvals, manage grants.</p></div>
+      <div class="card"><div class="dot">03</div><h3>SQL warehouses, jobs, DLT</h3><p>Manage SQL warehouses, run jobs, manage DLT pipelines — and dbt transformations on Databricks.</p></div>
+      <div class="card"><div class="dot">04</div><h3>Delta Sharing</h3><p>Consume and provide Delta shares with governed credentials.</p></div>
+      <div class="card"><div class="dot">05</div><h3>Cost ledger + budgets</h3><p>Per-query cost metering into the ledger; budgets that enforce — not alarms.</p></div>
+      <div class="card"><div class="dot">06</div><h3>Account plane + SSO</h3><p>Provision workspaces from the account, sign in with Databricks, register models in Unity Catalog.</p></div>
+    </div>
+  </div>
+</section>
+
 <section id="numbers">
   <div class="wrap">
     <p class="kicker">Proven numbers</p>
@@ -347,6 +365,39 @@ curl -sf http://localhost:3000                <span class="c"># the UI</span></p
     </div>
     <p class="flow-note"><strong>Fail-closed in both editions:</strong> authentication, tenant isolation (PostgreSQL RLS), object-level authorization, approval chains and the mandatory intake gates hold in Community mode too. The proprietary capabilities plug into the core's seams — they never loosen the gates. Meshant Cloud &amp; Services — managed hosting, implementation, training — is separate from the code.</p>
     <p class="flow-note">The public repository is sync-owned and downstream-only: open a PR against <span style="font-family:ui-monospace,Menlo,monospace">mirror/public-core</span>; maintainers land it in the private tree and the next sync returns your commit by sha.</p>
+  </div>
+</section>
+
+
+<section id="roadmap">
+  <div class="wrap">
+    <p class="kicker">Roadmap</p>
+    <h2>The next iteration — closing now</h2>
+    <p class="lede">A development iteration is almost closed: the R&D pack (the first vertical) and the user-facing agents — governance and usage.</p>
+    <div class="phases">
+      <div class="phase">
+        <span class="tag">R&amp;D pack — the first vertical</span>
+        <ul>
+          <li><strong>rnd_intake</strong> — instrument-file policies: size-tier channels, landing zones, ClamAV-scanned raw files</li>
+          <li><strong>rnd_clearance</strong> — IP clearance grades: grade-gated sharing, re-evaluation sweeps</li>
+          <li><strong>rnd_export_control</strong> — ECCN / ITAR policy templates; an absent attribute is blocked, with an explanation</li>
+          <li><strong>rnd_chemistry</strong> — substructure and range queries, scientific result cards, charting (RDKit)</li>
+          <li><strong>rnd_ontology</strong> — EMMO / Allotrope ontologies on the semantic layer</li>
+          <li>gated next: <strong>rnd_eln</strong> · <strong>rnd_compliance</strong> (GxP / ALCOA+) · <strong>rnd_b2g</strong></li>
+        </ul>
+      </div>
+      <div class="phase">
+        <span class="tag">User-facing agents — governance and usage</span>
+        <ul>
+          <li><strong>assistant runtime</strong> — sessions, one worker per ticket, an in-process tool layer, SSE streaming</li>
+          <li><strong>governance-triage agent</strong> — review drafting over access requests and compliance runs</li>
+          <li><strong>discovery agent</strong> — semantic search and SPARQL tools, access-request pre-fill</li>
+          <li><strong>pipeline agent</strong> — contract / dlt / dbt / DQ config drafting and dry runs; mutations through registered chains</li>
+          <li><strong>usage</strong> — a per-tenant agent usage ledger, token metering tied to plan limits, tenant-keyed throttles, audit markers on every agent event</li>
+        </ul>
+      </div>
+    </div>
+    <p class="flow-note">Deferred, kill-criteria-gated: the plugin execution model (a sandbox / DSL for third-party plugin code), the agent-asset-governance wedge companion, and the Temporal / Fuseki-HA / metastore-topology infrastructure decisions.</p>
   </div>
 </section>
 
