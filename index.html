@@ -317,7 +317,7 @@ curl -sf http://localhost:3000                <span class="c"># the UI</span></p
   <div class="wrap">
     <p class="kicker">Two editions</p>
     <h2>Community and Enterprise — one platform, an explicit boundary</h2>
-    <p class="lede">Meshant ships an open-source core (Community) and a proprietary tier (Enterprise). Same fail-closed enforcement in both — the enterprise capabilities sit on top.</p>
+    <p class="lede">Meshant ships an open-source core — Community — that stands on its own, and a proprietary tier — Enterprise — that adds capabilities on top of the same foundation, with the same fail-closed enforcement in both.</p>
     <div class="phases">
       <div class="phase core">
         <span class="tag">Meshant Community · open source · Apache-2.0</span>
@@ -333,16 +333,17 @@ curl -sf http://localhost:3000                <span class="c"># the UI</span></p
         </ul>
       </div>
       <div class="phase saas">
-        <span class="tag">Meshant Enterprise · proprietary</span>
+        <span class="tag">Meshant Enterprise · proprietary — enhancements on top</span>
         <ul>
-          <li>the semantic layer — ontology, SPARQL, RDF ingestion, GraphQL-LD</li>
-          <li>marketplace — listings, orders, entitlements</li>
-          <li>billing, BaaS, assistant</li>
-          <li>ML / AI and social features</li>
+          <li><strong>Semantic layer</strong> — ontology, SPARQL, RDF ingestion, GraphQL-LD: adds reasoning and linked-data query across your catalogue.</li>
+          <li><strong>Marketplace</strong> — listings, orders, entitlements: publish and share data products across teams and organisations.</li>
+          <li><strong>Billing</strong> — plans, subscriptions, invoices: commercial packaging when you monetise data products.</li>
+          <li><strong>Assistant</strong> — an in-app assistant runtime.</li>
+          <li><strong>ML / AI and social</strong> — training, inference, ratings, reviews, communities: adds model and community features on top.</li>
         </ul>
       </div>
     </div>
-    <p class="flow-note"><strong>Fail-closed in both editions:</strong> authentication, tenant isolation (PostgreSQL RLS), object-level authorization, approval chains and the mandatory intake gates hold in Community mode too — only the commercial seams fail open in core. Meshant Cloud &amp; Services — managed hosting, implementation, training — is separate from the code.</p>
+    <p class="flow-note"><strong>Fail-closed in both editions:</strong> authentication, tenant isolation (PostgreSQL RLS), object-level authorization, approval chains and the mandatory intake gates hold in Community mode too. The proprietary capabilities plug into the core's seams — they never loosen the gates. Meshant Cloud &amp; Services — managed hosting, implementation, training — is separate from the code.</p>
     <p class="flow-note">The public repository is sync-owned and downstream-only: open a PR against <span style="font-family:ui-monospace,Menlo,monospace">mirror/public-core</span>; maintainers land it in the private tree and the next sync returns your commit by sha.</p>
   </div>
 </section>
