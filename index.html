@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Meshant — the Data Interoperability Hub</title>
-<meta name="description" content="Meshant — the open-source core of a data interoperability platform: data contracts, data quality, compliance, and access governance.">
+<meta name="description" content="Meshant — the open-source core of a multi-tenant data platform for governed data products: data contracts, quality, privacy, compliance and access.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -161,7 +161,7 @@ footer a:hover{color:var(--blue)}
     <div>
       <p class="eyebrow">The Data Interoperability Hub</p>
       <h1>Governed data products,<br>end to end.</h1>
-      <p>Meshant is the open-source core of a multi-tenant data platform for governed asset catalogs, data contracts, data quality, compliance, and cross-tenant data sharing.</p>
+      <p>Meshant is the open-source core of a multi-tenant data platform for governed data products: data contracts, quality, privacy, compliance and access — so your data can be found, trusted and shared.</p>
       <div class="cta">
         <a class="btn primary" href="#does">What it does →</a>
         <a class="btn ghost" href="#examples">Quickstart</a>
@@ -185,7 +185,7 @@ footer a:hover{color:var(--blue)}
     </div>
     <div class="stats">
       <div><b>~10 min</b><span>docker-only quickstart</span></div>
-      <div><b>324,858</b><span>requests in the 72h soak — 0 × 5xx</span></div>
+      <div><b>324,858</b><span>requests in the 72h soak — zero server errors</span></div>
       <div><b>8</b><span>required checks on the public mirror</span></div>
       <div><b>Apache-2.0</b><span>the core, in the open</span></div>
     </div>
@@ -199,7 +199,7 @@ footer a:hover{color:var(--blue)}
     <p class="lede">Assets, contracts, quality, privacy and access — governed by the same rules the data itself is measured against. All six ship in the open-source core; Enterprise adds the semantic layer, marketplace, billing and the assistant.</p>
     <div class="grid">
       <div class="card"><div class="dot">01</div><h3>Data contracts <span class="ed">Community</span></h3><p>Machine-readable contracts (ODCS) and data products (ODPS): schema, ownership, quality assertions.</p></div>
-      <div class="card"><div class="dot">02</div><h3>Data quality <span class="ed">Community</span></h3><p>Rule libraries, scorecards, and a fail-closed intake gate.</p></div>
+      <div class="card"><div class="dot">02</div><h3>Data quality <span class="ed">Community</span></h3><p>Rule libraries, scorecards, and an intake gate that stops data that does not pass.</p></div>
       <div class="card"><div class="dot">03</div><h3>Privacy and compliance <span class="ed">Community</span></h3><p>PII classification; GDPR operations — RoPA, DSAR, DPIA, breach, consent, processor agreements.</p></div>
       <div class="card"><div class="dot">04</div><h3>Access governance <span class="ed">Community</span></h3><p>Attribute-based policy evaluation, multi-step approval chains, time-boxed delegation, tamper-evident audit.</p></div>
       <div class="card"><div class="dot">05</div><h3>Tenant isolation <span class="ed">Community</span></h3><p>Row-level security enforced in the database — not a filter an endpoint might forget.</p></div>
@@ -212,7 +212,7 @@ footer a:hover{color:var(--blue)}
   <div class="wrap">
     <p class="kicker">The gate</p>
     <h2>Admission is a gate — fail-closed</h2>
-    <p class="lede">A dataset offered to another team passes the same four steps every time.</p>
+    <p class="lede">A dataset offered to another team passes the same four steps every time — data that does not meet the rules does not pass.</p>
     <div class="flow">
       <span class="node">contract · ODCS / ODPS</span><span class="arr">→</span>
       <span class="node">validate</span><span class="arr">→</span>
@@ -349,7 +349,7 @@ curl -sf http://localhost:3000                <span class="c"># the UI</span></p
       <div class="bignum"><b>72h</b><span>soak window — single attempt</span></div>
       <div class="bignum"><b>324,858</b><span>requests served during the soak</span></div>
       <div class="bignum"><b>12,024</b><span>cycles completed</span></div>
-      <div class="bignum"><b>0</b><span>5xx responses across the soak</span></div>
+      <div class="bignum"><b>0</b><span>server errors across the soak</span></div>
     </div>
   </div>
 </section>
