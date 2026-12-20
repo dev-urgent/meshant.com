@@ -196,14 +196,14 @@ footer a:hover{color:var(--blue)}
   <div class="wrap">
     <p class="kicker">What it does</p>
     <h2>Everything a governed data estate needs</h2>
-    <p class="lede">Assets, contracts, quality, privacy and access — governed by the same rules the data itself is measured against. All six ship in the open-source core; Enterprise adds the semantic layer, marketplace, billing and the assistant.</p>
+    <p class="lede">Six capabilities, one governed lifecycle: assets, contracts, quality, privacy and access — held to the same rules the data itself is measured against. All six ship in the open-source core; Enterprise adds the semantic layer, marketplace, billing and the assistant.</p>
     <div class="grid">
-      <div class="card"><div class="dot">01</div><h3>Data contracts <span class="ed">Community</span></h3><p>Machine-readable contracts (ODCS) and data products (ODPS): schema, ownership, quality assertions.</p></div>
+      <div class="card"><div class="dot">01</div><h3>Data contracts <span class="ed">Community</span></h3><p>Describe a dataset once in the open standard — ODCS for the contract, ODPS for the product: the schema, the owner, the quality promises — in a form the platform can check.</p></div>
       <div class="card"><div class="dot">02</div><h3>Data quality <span class="ed">Community</span></h3><p>Rule libraries, scorecards, and an intake gate that stops data that does not pass.</p></div>
-      <div class="card"><div class="dot">03</div><h3>Privacy and compliance <span class="ed">Community</span></h3><p>PII classification; GDPR operations — RoPA, DSAR, DPIA, breach, consent, processor agreements.</p></div>
-      <div class="card"><div class="dot">04</div><h3>Access governance <span class="ed">Community</span></h3><p>Attribute-based policy evaluation, multi-step approval chains, time-boxed delegation, tamper-evident audit.</p></div>
+      <div class="card"><div class="dot">03</div><h3>Privacy and compliance <span class="ed">Community</span></h3><p>Classify PII and run privacy as an operations queue — RoPA, DSAR, DPIA, breach, consent, processor agreements — with the evidence kept.</p></div>
+      <div class="card"><div class="dot">04</div><h3>Access governance <span class="ed">Community</span></h3><p>Policy is checked first — attribute-based rules, multi-step approvals, time-boxed delegation — and every decision lands in a tamper-evident audit trail.</p></div>
       <div class="card"><div class="dot">05</div><h3>Tenant isolation <span class="ed">Community</span></h3><p>Row-level security enforced in the database — not a filter an endpoint might forget.</p></div>
-      <div class="card"><div class="dot">06</div><h3>Federated data <span class="ed">Community</span></h3><p>Virtual datasets across warehouses, lineage, per-query cost metering and budgets.</p></div>
+      <div class="card"><div class="dot">06</div><h3>Federated data <span class="ed">Community</span></h3><p>Query data where it lives — virtual datasets across warehouses, lineage, and per-query cost metering against a budget.</p></div>
     </div>
   </div>
 </section>
@@ -284,11 +284,11 @@ curl -sf http://localhost:3000                <span class="c"># the UI</span></p
     <h2>Five methods, one platform</h2>
     <p class="lede">Each method turns a governance principle into a gate something executes.</p>
     <div class="steps">
-      <div class="step"><div class="n">1</div><h3>Contract-gated onboarding</h3><p>Define → validate → gate → publish.</p></div>
-      <div class="step"><div class="n">2</div><h3>Policy-attested access</h3><p>Request → policy evaluation → approval chain → entitlement → audit.</p></div>
-      <div class="step"><div class="n">3</div><h3>Register-driven privacy ops</h3><p>Discover → register → operate → evidence.</p></div>
-      <div class="step"><div class="n">4</div><h3>Federated control plane</h3><p>Inventory → connect → virtualize → transform → move only when needed → meter and budget.</p></div>
-      <div class="step"><div class="n">5</div><h3>Self-hostable architecture</h3><p>Reference topology → local demo → typed interfaces → isolation at the data layer → observability.</p></div>
+      <div class="step"><div class="n">1</div><h3>Contract-gated onboarding</h3><p>Define → validate → gate → publish. A dataset becomes a product only when it passes its contract.</p></div>
+      <div class="step"><div class="n">2</div><h3>Policy-attested access</h3><p>Request → policy evaluation → approval chain → entitlement → audit. Policy is checked before a person sees the request.</p></div>
+      <div class="step"><div class="n">3</div><h3>Register-driven privacy ops</h3><p>Discover → register → operate → evidence. Privacy work runs as a queue against a live register.</p></div>
+      <div class="step"><div class="n">4</div><h3>Federated control plane</h3><p>Inventory → connect → virtualize → transform → move only when needed → meter and budget. Keep the data where it lives; move it only when you must.</p></div>
+      <div class="step"><div class="n">5</div><h3>Self-hostable architecture</h3><p>Reference topology → local demo → typed interfaces → isolation at the data layer → observability. Run it on your own stack — from a ten-minute demo to production.</p></div>
     </div>
   </div>
 </section>
@@ -298,11 +298,11 @@ curl -sf http://localhost:3000                <span class="c"># the UI</span></p
     <p class="kicker">The boundaries that hold</p>
     <h2>Enforced where it counts</h2>
     <div class="grid">
-      <div class="card"><div class="dot">01</div><h3>Row-level security in the database</h3><p>Tenant isolation enforced by RLS policies, armed per request (transaction-local GUC) — no tenant, no rows: fail-closed.</p></div>
+      <div class="card"><div class="dot">01</div><h3>Row-level security in the database</h3><p>Tenant isolation enforced by RLS policies, armed per request (transaction-local GUC) — no tenant, no rows: fail-closed. Even a forgotten filter cannot leak another tenant's data.</p></div>
       <div class="card"><div class="dot">02</div><h3>Tamper-evident audit</h3><p>An append-only audit trail with a hash chain and Merkle snapshots — the decision record, not the access log.</p></div>
-      <div class="card"><div class="dot">03</div><h3>Policy-attested access</h3><p>ABAC policy evaluation before a human sees the request; ordered approval chains; time-boxed delegation.</p></div>
+      <div class="card"><div class="dot">03</div><h3>Policy-attested access</h3><p>ABAC policy evaluation before a human sees the request; ordered approval chains; time-boxed delegation. Access starts from a policy decision, not from an inbox.</p></div>
       <div class="card"><div class="dot">04</div><h3>Fail-closed intake</h3><p>Quality rules plus a PII scan gate admission — a failing gate is a stopped door.</p></div>
-      <div class="card"><div class="dot">05</div><h3>Secrets fail closed</h3><p>No committed dev-secret fallbacks: a process without its secrets refuses to boot.</p></div>
+      <div class="card"><div class="dot">05</div><h3>Secrets fail closed</h3><p>No committed dev-secret fallbacks: a process without its secrets does not start.</p></div>
       <div class="card"><div class="dot">06</div><h3>The boundary is a gate</h3><p>The open-core boundary is checked in CI — <span style="font-family:ui-monospace,Menlo,monospace">make boundary-check</span>.</p></div>
     </div>
   </div>
