@@ -58,6 +58,7 @@ h2{font-size:clamp(1.6rem,3vw,2.2rem);letter-spacing:-.02em;line-height:1.15;mar
 a.card{display:block;transition:border-color .15s ease}
 a.card:hover{border-color:rgba(47,107,255,.45)}
 .ed{display:inline-block;margin-left:8px;font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:var(--blue);border:1px solid rgba(47,107,255,.35);border-radius:99px;padding:1px 8px;vertical-align:middle}
+.ed.ent{color:var(--muted);border-color:var(--line)}
 .dot{width:34px;height:34px;border-radius:10px;background:var(--grad);margin-bottom:14px;display:flex;align-items:center;justify-content:center;color:#04122B;font-weight:800;font-size:.8rem}
 
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:18px}
@@ -72,6 +73,41 @@ a.card:hover{border-color:rgba(47,107,255,.45)}
 .gate{padding:8px 12px;border-radius:10px;border:1px dashed var(--blue);background:rgba(47,107,255,.08);color:var(--blue);font-weight:600}
 .arr{color:var(--muted)}
 .flow-note{margin-top:14px;color:var(--muted);font-size:.92rem;max-width:52rem}
+.flow .node,.flow .gate{position:relative;cursor:help}
+.flow .tip{
+  position:absolute;left:50%;bottom:calc(100% + 10px);z-index:10;
+  width:max-content;max-width:min(260px,70vw);padding:10px 12px;
+  border-radius:10px;border:1px solid var(--navy);background:var(--navy);
+  color:#EAF0FF;font-family:Inter,system-ui,sans-serif;
+  font-size:.8rem;line-height:1.45;text-align:left;white-space:normal;
+  opacity:0;visibility:hidden;pointer-events:none;
+  transform:translateX(-50%) translateY(4px);
+  transition:opacity .15s ease,transform .15s ease;
+  box-shadow:0 12px 28px -12px rgba(10,31,68,.45);
+}
+.flow .tip::after{content:"";position:absolute;left:50%;top:100%;
+  transform:translateX(-50%);border:6px solid transparent;
+  border-top-color:var(--navy)}
+.flow .node:hover .tip,.flow .node:focus-visible .tip,
+.flow .gate:hover .tip,.flow .gate:focus-visible .tip{
+  opacity:1;visibility:visible;transform:translateX(-50%) translateY(0)}
+.flow > :first-child .tip{left:0;transform:translateY(4px)}
+.flow > :first-child .tip::after{left:26px;transform:none}
+.flow > :last-child .tip{left:auto;right:0;transform:translateY(4px)}
+.flow > :last-child .tip::after{left:auto;right:26px;transform:none}
+.flow > :first-child:hover .tip,.flow > :first-child:focus-visible .tip,
+.flow > :last-child:hover .tip,.flow > :last-child:focus-visible .tip{transform:translateY(0)}
+.flow [tabindex]:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+@media (max-width:640px){
+  .flow .tip{position:fixed;left:12px;right:12px;bottom:12px;top:auto;width:auto;max-width:none;transform:none;font-size:.86rem}
+  .flow .tip::after{display:none}
+  .flow .node:hover .tip,.flow .node:focus-visible .tip,
+  .flow .gate:hover .tip,.flow .gate:focus-visible .tip{transform:none}
+  .flow > :first-child .tip,.flow > :last-child .tip{left:12px;right:12px;transform:none}
+  .flow > :first-child .tip::after,.flow > :last-child .tip::after{display:none}
+  .flow > :first-child:hover .tip,.flow > :first-child:focus-visible .tip,
+  .flow > :last-child:hover .tip,.flow > :last-child:focus-visible .tip{transform:none}
+}
 
 /* code */
 .code{background:var(--navy-deep);border:1px solid #12284F;border-radius:14px;padding:18px 20px;overflow:auto;font-family:ui-monospace,'SFMono-Regular',Menlo,monospace;font-size:.8rem;line-height:1.65;color:#DCE6FA;white-space:pre;margin:0}
@@ -101,12 +137,12 @@ a.card:hover{border-color:rgba(47,107,255,.45)}
 .story p{margin:0 0 8px;color:var(--muted);font-size:.92rem}
 .story ol{margin:8px 0 0;padding-left:1.2rem;color:var(--muted);font-size:.9rem}
 .story ol li{margin:.3rem 0}
-details.more-stories{margin-top:18px}
-details.more-stories > summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:.95rem;color:var(--blue);padding:10px 18px;border:1px solid var(--line);border-radius:99px;background:var(--white)}
-details.more-stories > summary::-webkit-details-marker{display:none}
-details.more-stories > summary::after{content:"↓"}
-details.more-stories[open] > summary::after{content:"↑"}
-details.more-stories > .stories{margin-top:18px}
+details.more-stories,details.more-caps{margin-top:18px}
+details.more-stories > summary,details.more-caps > summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:.95rem;color:var(--blue);padding:10px 18px;border:1px solid var(--line);border-radius:99px;background:var(--white)}
+details.more-stories > summary::-webkit-details-marker,details.more-caps > summary::-webkit-details-marker{display:none}
+details.more-stories > summary::after,details.more-caps > summary::after{content:"↓"}
+details.more-stories[open] > summary::after,details.more-caps[open] > summary::after{content:"↑"}
+details.more-stories > .stories,details.more-caps > .grid{margin-top:18px}
 .story.prop{border-style:dashed;background:#F3F5FA}
 .story.prop .chapter{color:var(--muted)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
@@ -205,6 +241,23 @@ footer a:hover{color:var(--blue)}
       <div class="card"><div class="dot">05</div><h3>Tenant isolation <span class="ed">Community</span></h3><p>Row-level security enforced in the database — not a filter an endpoint might forget.</p></div>
       <div class="card"><div class="dot">06</div><h3>Federated data <span class="ed">Community</span></h3><p>Query data where it lives — virtual datasets across warehouses, lineage, and per-query cost metering against a budget.</p></div>
     </div>
+    <details class="more-caps">
+      <summary>Show 12 more capabilities</summary>
+      <div class="grid">
+        <div class="card"><div class="dot">07</div><h3>Search &amp; discovery <span class="ed">Community</span></h3><p>Full-text search across datasets, assets and contracts — find what exists before you build it again.</p></div>
+        <div class="card"><div class="dot">08</div><h3>Lineage &amp; versions <span class="ed">Community</span></h3><p>Follow a number back to its source; compare versions side by side; every asset keeps its history.</p></div>
+        <div class="card"><div class="dot">09</div><h3>Warehouse connectors <span class="ed">Community</span></h3><p>Connect the warehouses you already use — Snowflake, BigQuery, Databricks, Athena — query in place, transform with dbt, import from CKAN and beyond.</p></div>
+        <div class="card"><div class="dot">10</div><h3>Orchestration <span class="ed">Community</span></h3><p>RQ queue, workflow engine and Prefect integration — scheduled ingestion and export on a clock you set.</p></div>
+        <div class="card"><div class="dot">11</div><h3>Developer surface <span class="ed">Community</span></h3><p>A versioned REST API with an OpenAPI spec, Python and JS SDKs, a CLI, webhooks and WebSockets.</p></div>
+        <div class="card"><div class="dot">12</div><h3>Run it yourself <span class="ed">Community</span></h3><p>Docker Compose quickstart in about ten minutes, a community Helm chart and a Terraform reference.</p></div>
+        <div class="card"><div class="dot">13</div><h3>Semantic layer <span class="ed ent">Enterprise</span></h3><p>Ontology, SPARQL, RDF ingestion and GraphQL-LD — plus an ontology registry: reasoning and linked-data query across your catalogue.</p></div>
+        <div class="card"><div class="dot">14</div><h3>Marketplace <span class="ed ent">Enterprise</span></h3><p>Listings, orders and entitlements — publish and share data products across teams and organisations.</p></div>
+        <div class="card"><div class="dot">15</div><h3>Billing <span class="ed ent">Enterprise</span></h3><p>Plans, subscriptions and invoices — commercial packaging when you monetise data products.</p></div>
+        <div class="card"><div class="dot">16</div><h3>Assistant <span class="ed ent">Enterprise</span></h3><p>An in-app assistant runtime with an agent registry — governance triage, pipeline drafting, grounded answers.</p></div>
+        <div class="card"><div class="dot">17</div><h3>ML / AI and social <span class="ed ent">Enterprise</span></h3><p>Training, inference, ratings, reviews and communities — model and community features on top.</p></div>
+        <div class="card"><div class="dot">18</div><h3>BaaS <span class="ed ent">Enterprise</span></h3><p>Backend-as-a-service: API keys, usage and gateway features.</p></div>
+      </div>
+    </details>
   </div>
 </section>
 
@@ -212,12 +265,12 @@ footer a:hover{color:var(--blue)}
   <div class="wrap">
     <p class="kicker">The gate</p>
     <h2>Admission is a gate — fail-closed</h2>
-    <p class="lede">A dataset offered to another team passes the same four steps every time — data that does not meet the rules does not pass.</p>
+    <p class="lede">A dataset offered to another team passes the same four steps every time — data that does not meet the rules does not pass. Hover or focus a step for detail.</p>
     <div class="flow">
-      <span class="node">contract · ODCS / ODPS</span><span class="arr">→</span>
-      <span class="node">validate</span><span class="arr">→</span>
-      <span class="gate">gate · quality + PII — fail-closed</span><span class="arr">→</span>
-      <span class="node">publish · evidence report</span>
+      <span class="node" tabindex="0" aria-describedby="gt-contract">contract · ODCS / ODPS<span class="tip" id="gt-contract" role="tooltip">Describe the dataset in the open standard — ODCS for the contract, ODPS for the product: schema, ownership, quality rules.</span></span><span class="arr">→</span>
+      <span class="node" tabindex="0" aria-describedby="gt-validate">validate<span class="tip" id="gt-validate" role="tooltip">The contract itself is checked first — a contract that does not parse is not a contract.</span></span><span class="arr">→</span>
+      <span class="gate" tabindex="0" aria-describedby="gt-gate">gate · quality + PII — fail-closed<span class="tip" id="gt-gate" role="tooltip">Quality rules and a PII scan run against the data. A failing gate means no publish.</span></span><span class="arr">→</span>
+      <span class="node" tabindex="0" aria-describedby="gt-publish">publish · evidence report<span class="tip" id="gt-publish" role="tooltip">Published with the gate report as the record — the evidence the dataset was admitted.</span></span>
     </div>
     <p class="flow-note">A failing gate means no publish — not a warning in a log, a stopped door. Quality rules and a privacy/PII scan run against the data before it is admitted to the shared estate; the gate report is the publish record.</p>
   </div>
